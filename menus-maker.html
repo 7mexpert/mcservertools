@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deluxe Menus Maker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a, #333333);
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        nav, nav ul, nav a {
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+            background: rgba(30, 144, 255, 0.2);
+            border-radius: 10px;
+            padding: 10px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #add8e6;
+        }
+        .container {
+            background: rgba(30, 144, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.37);
+            text-align: center;
+        }
+        input, select, textarea, button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #add8e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 5px;
+            color: #fff;
+            width: calc(100% - 20px);
+        }
+        button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: auto;
+            padding: 10px 20px;
+        }
+        button:hover {
+            background: #357abd;
+        }
+        .item {
+            background: rgba(255, 255, 255, 0.05);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        pre {
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="questionnaire.html">Plugin Questionnaire</a></li>
+            <li><a href="mc-font.html">Minecraft Font</a></li>
+            <li><a href="menus-maker.html">Menus Maker</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Deluxe Menus Config Generator</h1>
+        <p>Create menus for the Deluxe Menus plugin.</p>
+
+        <input type="text" id="menuName" placeholder="Menu Name" value="example">
+        <input type="text" id="menuTitle" placeholder="Menu Title" value="Example Menu">
+        <input type="text" id="menuSize" placeholder="Size, e.g., 3" value="3">
+        <input type="text" id="openCommand" placeholder="Open Command (comma separated)" value="menu,/menu,/dm open example">
+        <input type="text" id="updateInterval" placeholder="Update Interval" value="1">
+        <label><input type="checkbox" id="registerCommand"> Register Command</label>
+
+        <div id="items"></div>
+        <button onclick="addItem()">Add Item</button>
+
+        <button onclick="generateYAML()">Generate Config</button>
+
+        <pre id="output" style="display:none;"></pre>
+        <button onclick="copyOutput()" id="copyBtn" style="display:none;">Copy Config</button>
+    </div>
+
+    <script>
+        let items = [];
+
+        function addItem() {
+            const itemName = prompt('Enter item name (key):', 'item1');
+            const slot = prompt('Enter slot number:');
+            const material = prompt('Enter material, e.g., STONE');
+            const displayName = prompt('Enter display name:');
+            const lore = prompt('Enter lore (comma separated):');
+            const commands = prompt('Enter commands (comma separated):');
+
+            items.push({name: itemName, slot, material, displayName, lore: lore.split(','), commands: commands.split(',')});
+            updateItems();
+        }
+
+        function updateItems() {
+            const container = document.getElementById('items');
+            container.innerHTML = '';
+            items.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerHTML = `<strong>Slot ${item.slot}:</strong> ${item.displayName} (${item.material})<br>
+                Lore: ${item.lore.join('<br>')}<br>
+                Commands: ${item.commands.join('<br>')}`;
+                container.appendChild(div);
+            });
+        }
+
+        function generateYAML() {
+            const menuName = document.getElementById('menuName').value;
+            const menuTitle = document.getElementById('menuTitle').value;
+            const menuSize = document.getElementById('menuSize').value;
+            const openCmds = document.getElementById('openCommand').value.split(',').map(c => c.trim());
+            const updateInt = document.getElementById('updateInterval').value;
+            const regCmd = document.getElementById('registerCommand').checked;
+
+            let yaml = `${menuName}:\n  menu_title: '${menuTitle}'\n  open_command:\n`;
+
+            openCmds.forEach(cmd => {
+                yaml += `  - ${cmd}\n`;
+            });
+
+            yaml += `  size: ${menuSize}\n  register_command: ${regCmd}\n  update_interval: ${updateInt}\n  items:\n`;
+
+            items.forEach(item => {
+                yaml += `    '${item.name}':\n      material: ${item.material}\n      slot: ${item.slot}\n      display_name: '${item.displayName}'\n`;
+                if (item.lore.length && item.lore[0].trim()) {
+                    yaml += `      lore:\n${item.lore.filter(l => l.trim()).map(l => `        - '${l.trim()}'`).join('\n')}\n`;
+                }
+                if (item.commands.length > 0 && item.commands[0].trim()) {
+                    yaml += `      left_click_commands:\n${item.commands.filter(c => c.trim()).map(c => `        - '[player] ${c.trim()}'`).join('\n')}\n`;
+                }
+            });
+
+            document.getElementById('output').textContent = yaml;
+            document.getElementById('output').style.display = 'block';
+            document.getElementById('copyBtn').style.display = 'inline-block';
+        }
+
+        function copyOutput() {
+            const text = document.getElementById('output').textContent;
+            navigator.clipboard.writeText(text).then(() => alert('Config copied!'));
+        }
+    </script>
+</body>
+</html>

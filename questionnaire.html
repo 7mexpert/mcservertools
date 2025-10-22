@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server Plugin Questionnaire</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a, #333333);
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        nav {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+            background: rgba(30, 144, 255, 0.2);
+            border-radius: 10px;
+            padding: 10px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #add8e6;
+        }
+        .container {
+            background: rgba(30, 144, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.37);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        .question-section {
+            display: none;
+        }
+        .question-section.active {
+            display: block;
+        }
+        .question {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .options {
+            margin-bottom: 30px;
+        }
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .option:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .option.selected {
+            background: rgba(0, 255, 0, 0.3);
+        }
+        button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background: #357abd;
+        }
+        .results {
+            display: none;
+        }
+        .results.active {
+            display: block;
+        }
+        .plugin-list {
+            list-style: none;
+            padding: 0;
+        }
+        .plugin-list li {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .progress {
+            position: relative;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #4a90e2;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="questionnaire.html">Plugin Questionnaire</a></li>
+            <li><a href="mc-font.html">Minecraft Font</a></li>
+            <li><a href="menus-maker.html">Menus Maker</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Minecraft Server Plugin Questionnaire</h1>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="questions">
+            <div class="question-section active" id="q1">
+                <div class="question">What's your Minecraft server version?</div>
+                <div class="options" data-question="1">
+                    <div class="option" data-value="1.16">1.16 or earlier</div>
+                    <div class="option" data-value="1.17-1.19">1.17 to 1.19</div>
+                    <div class="option" data-value="1.20+">1.20 or later</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q2">
+                <div class="question">What type of server are you running?</div>
+                <div class="options" data-question="2">
+                    <div class="option" data-value="vanilla">Vanilla (no mods/plugins)</div>
+                    <div class="option" data-value="spigot">Spigot</div>
+                    <div class="option" data-value="paper">Paper</div>
+                    <div class="option" data-value="fabric">Fabric</div>
+                    <div class="option" data-value="forge">Forge</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q3">
+                <div class="question">How many players do you expect?</div>
+                <div class="options" data-question="3">
+                    <div class="option" data-value="small">1-10 players</div>
+                    <div class="option" data-value="medium">11-50 players</div>
+                    <div class="option" data-value="large">51+ players</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q4">
+                <div class="question">What's your main game mode?</div>
+                <div class="options" data-question="4">
+                    <div class="option" data-value="survival">Survival</div>
+                    <div class="option" data-value="creative">Creative</div>
+                    <div class="option" data-value="adventure">Adventure</div>
+                    <div class="option" data-value="mixed">Mixed modes</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q5">
+                <div class="question">Do you want protection against griefing?</div>
+                <div class="options" data-question="5">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q6">
+                <div class="question">Do you want an economy system with shops?</div>
+                <div class="options" data-question="6">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q7">
+                <div class="question">Do you want teleportation features (homes, warps)?</div>
+                <div class="options" data-question="7">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q8">
+                <div class="question">Do you want permissions management?</div>
+                <div class="options" data-question="8">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q9">
+                <div class="question">Do you want anti-cheat?</div>
+                <div class="options" data-question="9">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q10">
+                <div class="question">Do you want mini-games on your server?</div>
+                <div class="options" data-question="10">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q11">
+                <div class="question">Do you want donor ranks or VIP features?</div>
+                <div class="options" data-question="11">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q12">
+                <div class="question">Do you want automatic backups of your world?</div>
+                <div class="options" data-question="12">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q13">
+                <div class="question">Do you want Discord integration?</div>
+                <div class="options" data-question="13">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q14">
+                <div class="question">What theme do you want for your server?</div>
+                <div class="options" data-question="14">
+                    <div class="option" data-value="normal">Normal Minecraft</div>
+                    <div class="option" data-value="skyblock">Skyblock</div>
+                    <div class="option" data-value="prison">Prison</div>
+                    <div class="option" data-value="creative">Creative/building</div>
+                    <div class="option" data-value="pvp">PvP/Factions</div>
+                    <div class="option" data-value="factions">Factions</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q15">
+                <div class="question">Do you want chat moderation?</div>
+                <div class="options" data-question="15">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q16">
+                <div class="question">Do you want custom mobs or entities?</div>
+                <div class="options" data-question="16">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+
+            <div class="question-section" id="q17">
+                <div class="question">Do you want player skins, capes, or cosmetics?</div>
+                <div class="options" data-question="17">
+                    <div class="option" data-value="yes">Yes</div>
+                    <div class="option" data-value="no">No</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results" id="results">
+            <h2>Recommended Plugins</h2>
+            <p>Based on your answers, here are the plugins you might need:</p>
+            <ul class="plugin-list" id="pluginList"></ul>
+        </div>
+
+        <button id="nextBtn">Next</button>
+    </div>
+
+    <script>
+        let currentQuestion = 1;
+        const totalQuestions = 17;
+        const answers = {};
+
+        document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+
+        function nextQuestion() {
+            const activeSection = document.querySelector('.question-section.active');
+            const options = activeSection.querySelector('.options');
+            const selectedOption = options.querySelector('.selected');
+
+            if (!selectedOption) return;
+
+            answers[currentQuestion] = selectedOption.getAttribute('data-value');
+
+            if (currentQuestion < totalQuestions) {
+                document.getElementById(`q${currentQuestion}`).classList.remove('active');
+                currentQuestion++;
+                document.getElementById(`q${currentQuestion}`).classList.add('active');
+                updateProgress();
+            } else {
+                showResults();
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('option')) {
+                const options = e.target.closest('.options');
+                options.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                e.target.classList.add('selected');
+            }
+        });
+
+        function updateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const progress = (currentQuestion - 1) / totalQuestions * 100;
+            progressBar.style.width = progress + '%';
+            if (currentQuestion === totalQuestions) {
+                document.getElementById('nextBtn').textContent = 'Get Recommendations';
+            }
+        }
+
+        function showResults() {
+            document.getElementById('questions').style.display = 'none';
+            document.getElementById('results').classList.add('active');
+            document.getElementById('nextBtn').style.display = 'none';
+
+            const pluginUrls = {
+                'WorldGuard': 'https://dev.bukkit.org/projects/worldguard',
+                'GriefPrevention': 'https://dev.bukkit.org/projects/grief-prevention',
+                'AxVaults': 'https://www.spigotmc.org/resources/vaults.10-year-anniversary-sale-fully-automatic-personal-vaults.78898/',
+                'EssentialsX': 'https://essentialsx.net/',
+                'EconomyShopGUI': 'https://www.spigotmc.org/resources/economyshopgui-shop-gui-with-3d-shop-designed-reviews.69976/',
+                'FADAH': 'https://www.spigotmc.org/resources/fadah.18395/',
+                'xOrders': 'https://www.spigotmc.org/resources/xorders.89758/',
+                'LuckPerms': 'https://luckperms.net/',
+                'Grim AC': 'https://github.com/P1nxe/GrimAC',
+                'Multiverse-Core': 'https://dev.bukkit.org/projects/multiverse-core',
+                'BuycraftX': 'https://buycraft.net/plugin',
+                'AutoSaveWorld': 'https://www.spigotmc.org/resources/autosaveworld.18249/',
+                'DiscordSRV': 'https://github.com/DiscordSRV/DiscordSRV',
+                'Iridium Skyblock': 'https://www.spigotmc.org/resources/iridium-skyblock.7219/',
+                'Prison': 'https://www.spigotmc.org/resources/prison.1223/',
+                'Factions': 'https://www.massivecraft.com/factions',
+                'AuraSkills': 'https://www.spigotmc.org/resources/auraskills.81069/',
+                'ClanWars': 'https://dev.bukkit.org/projects/clanwars',
+                'WorldEdit': 'https://dev.bukkit.org/projects/worldedit',
+                'CoreProtect': 'https://www.spigotmc.org/resources/coreprotect.8631/',
+                'ClearLag': 'https://dev.bukkit.org/projects/clearlag',
+                'ProtocolLib': 'https://github.com/dmulloy2/ProtocolLib',
+                'ViaVersion': 'https://viaversion.com/',
+                'dynmap': 'https://www.spigotmc.org/resources/dynmap.274/',
+                'PlaceholderAPI': 'https://www.spigotmc.org/resources/placeholderapi.6245/',
+                'ChatManager': 'https://www.spigotmc.org/resources/chatmanager.473/',
+                'EssentialsX-chat': 'https://essentialsx.net/',
+                'MythicMobs': 'https://mythicmobs.net/',
+                'Cosmetics': 'https://www.spigotmc.org/resources/cosmetics.20787/',
+                'TAB': 'https://www.spigotmc.org/resources/tab.57806/',
+                'AdvancedBan': 'https://www.spigotmc.org/resources/advancedban.8695/',
+                'FancyNPCs': 'https://www.spigotmc.org/resources/fancynpcs-free.12354/',
+                'FancyHolograms': 'https://www.spigotmc.org/resources/fancyholograms.108460/',
+                'MOTDgg': 'https://www.spigotmc.org/resources/motdgg-motd-screen-editing.25947/',
+                'HolographicDisplays': 'https://dev.bukkit.org/projects/holographic-displays',
+                'Citizens': 'https://dev.bukkit.org/projects/citizens'
+            };
+
+            const plugins = new Set();
+
+            if (answers[2] !== 'vanilla') {
+                if (answers[5] === 'yes') plugins.add('WorldGuard').add('GriefPrevention');
+                if (answers[6] === 'yes') plugins.add('AxVaults').add('EssentialsX').add('EconomyShopGUI').add('FADAH').add('xOrders');
+                if (answers[7] === 'yes') plugins.add('EssentialsX');
+                if (answers[8] === 'yes') plugins.add('LuckPerms');
+                if (answers[9] === 'yes') plugins.add('Grim AC').add('AdvancedBan');
+                if (answers[10] === 'yes') plugins.add('Multiverse-Core');
+
+                if (answers[11] === 'yes') plugins.add('BuycraftX').add('Cosmetics');
+                if (answers[12] === 'yes') plugins.add('AutoSaveWorld');
+                if (answers[13] === 'yes') plugins.add('DiscordSRV');
+
+                if (answers[15] === 'yes') plugins.add('ChatManager').add('EssentialsX-chat');
+                if (answers[16] === 'yes') plugins.add('MythicMobs');
+                if (answers[17] === 'yes') plugins.add('Cosmetics');
+
+                // Theme based
+                if (answers[14] === 'skyblock') plugins.add('Iridium Skyblock');
+                if (answers[14] === 'prison') plugins.add('Prison');
+                if (answers[14] === 'factions') plugins.add('Factions').add('McMMO').add('AuraSkills').add('TAB');
+                if (answers[14] === 'pvp') plugins.add('ClanWars');
+
+                plugins.add('WorldEdit');
+                plugins.add('CoreProtect');
+                plugins.add('PlaceholderAPI');
+
+                if (answers[3] === 'large') plugins.add('ClearLag');
+
+                if (answers[1] === '1.16') plugins.add('ProtocolLib');
+                if (answers[1] === '1.17-1.19') plugins.add('ViaVersion');
+
+                plugins.add('dynmap');
+                plugins.add('FancyNPCs');
+                plugins.add('FancyHolograms');
+                plugins.add('MOTDgg');
+                plugins.add('HolographicDisplays');
+                plugins.add('Citizens');
+            }
+
+            const pluginList = document.getElementById('pluginList');
+            Array.from(plugins).sort().forEach(plugin => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.textContent = plugin;
+                a.href = pluginUrls[plugin] || '#';
+                a.target = '_blank';
+                a.style.color = '#add8e6';
+                a.style.textDecoration = 'none';
+                a.addEventListener('mouseover', () => a.style.textDecoration = 'underline');
+                a.addEventListener('mouseout', () => a.style.textDecoration = 'none');
+                li.appendChild(a);
+                pluginList.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Small Font Converter</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a, #333333);
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        nav {
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 800px;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+            background: rgba(30, 144, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #add8e6;
+        }
+        .container {
+            background: rgba(30, 144, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.37);
+            text-align: center;
+        }
+        textarea, input[type="text"] {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #add8e6;
+            border-radius: 10px;
+            padding: 10px;
+            width: 100%;
+            margin: 10px 0;
+            color: #fff;
+        }
+        textarea {
+            height: 100px;
+        }
+        button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #357abd;
+        }
+        .result {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="questionnaire.html">Plugin Questionnaire</a></li>
+            <li><a href="mc-font.html">Minecraft Font</a></li>
+            <li><a href="menus-maker.html">Menus Maker</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Minecraft Small Font Converter</h1>
+        <p>Enter normal text below to convert it to Minecraft small font (superscript).</p>
+        <textarea id="inputText" placeholder="Enter your text here..."></textarea>
+        <button onclick="convertFont()">Convert</button>
+        <button onclick="copyText()" id="copyBtn" style="display:none;">Copy</button>
+        <div class="result" id="result" style="display:none;">
+            <strong>Converted Text:</strong><br><span id="outputText"></span>
+        </div>
+    </div>
+
+    <script>
+        const mapping = {
+            'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ', 'f': 'ꜰ', 'g': 'ɢ', 'h': 'ʜ',
+            'i': 'ɪ', 'j': 'ᴊ', 'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ', 'n': 'ɴ', 'o': 'ᴏ', 'p': 'ᴘ',
+            'q': 'ʀ', 's': 'ꜱ', 't': 'ᴛ', 'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x', 'y': 'ʏ', 'z': 'ᴢ',
+            'A': 'ᴀ', 'B': 'ʙ', 'C': 'ᴄ', 'D': 'ᴅ', 'E': 'ᴇ', 'F': 'ꜰ', 'G': 'ɢ', 'H': 'ʜ',
+            'I': 'ɪ', 'J': 'ᴊ', 'K': 'ᴋ', 'L': 'ʟ', 'M': 'ᴍ', 'N': 'ɴ', 'O': 'ᴏ', 'P': 'ᴘ',
+            'Q': 'ʀ', 'S': 'ꜱ', 'T': 'ᴛ', 'U': 'ᴜ', 'V': 'ᴠ', 'W': 'ᴡ', 'X': 'x', 'Y': 'ʏ', 'Z': 'ᴢ'
+        };
+
+        function convertFont() {
+            const input = document.getElementById('inputText').value;
+            let output = '';
+            for (let char of input) {
+                output += mapping[char] || char;
+            }
+            document.getElementById('outputText').textContent = output;
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('copyBtn').style.display = 'inline-block';
+        }
+
+        function copyText() {
+            const text = document.getElementById('outputText').textContent;
+            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+        }
+    </script>
+</body>
+</html>
